@@ -1,0 +1,16 @@
+# Dependencies & build
+node_modules
+.next
+
+# Environment variables
+.env*
+!.env.example
+
+# Source archives & private documents
+*.zip
+*.docx
+/assets
+
+# Local mode data & uploads
+.data
+public/uploads
