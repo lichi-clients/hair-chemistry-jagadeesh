@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Calendar, MessageCircle } from "lucide-react";
 import type { ServiceCategory, ServiceItem } from "@/lib/types";
 import { buildWhatsAppUrl } from "@/lib/constants";
+import { getMediaObjectClass } from "@/lib/image-fit";
 
 interface ServicesClientProps {
   services: ServiceItem[];
@@ -81,13 +82,14 @@ export function ServicesClient({
               key={service.id}
               className="flex flex-col overflow-hidden rounded-2xl border border-beige-border bg-cream-card shadow-xs transition-shadow hover:shadow-md"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-beige">
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-beige">
                 <Image
                   src={service.imageUrl}
                   alt={service.imageAlt}
                   fill
+                  unoptimized={service.imageUrl.startsWith("/uploads/")}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover object-top"
+                  className={getMediaObjectClass(service.imageUrl)}
                 />
                 <span className="absolute left-3 top-3 rounded-full border border-gold/30 bg-warm-black/85 px-3 py-1 text-xs font-semibold text-gold">
                   {service.category}

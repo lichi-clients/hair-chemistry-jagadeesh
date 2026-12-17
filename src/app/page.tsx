@@ -20,6 +20,7 @@ import {
   buildWhatsAppUrl,
 } from "@/lib/constants";
 import { getPublicSiteData } from "@/lib/public-data";
+import { getMediaObjectClass } from "@/lib/image-fit";
 import type { ServiceCategory } from "@/lib/types";
 
 const CATEGORY_CARDS: Array<{
@@ -184,7 +185,7 @@ export default async function HomePage() {
 
             {/* 1 large + 2 small editorial photo grid */}
             <div className="lg:col-span-6">
-              <div className="grid grid-cols-12 gap-3 sm:gap-4">
+              <div className="grid grid-cols-12 items-stretch gap-3 sm:gap-4">
                 <div className="relative col-span-7 aspect-[3/4] overflow-hidden rounded-2xl border border-gold/25 bg-warm-black-soft shadow-xl">
                   <Image
                     src="/media/photos/hero-mens-styling.webp"
@@ -195,8 +196,8 @@ export default async function HomePage() {
                     className="object-cover object-top"
                   />
                 </div>
-                <div className="col-span-5 grid grid-rows-2 gap-3 sm:gap-4">
-                  <div className="relative overflow-hidden rounded-2xl border border-gold/25 bg-warm-black-soft shadow-lg">
+                <div className="col-span-5 flex flex-col justify-between gap-3 sm:gap-4">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-gold/25 bg-warm-black-soft shadow-lg">
                     <Image
                       src="/media/photos/womens-long-curls.webp"
                       alt="Long glossy curls styled at Hair Chemistry"
@@ -206,7 +207,7 @@ export default async function HomePage() {
                       className="object-cover object-top"
                     />
                   </div>
-                  <div className="relative overflow-hidden rounded-2xl border border-gold/25 bg-warm-black-soft shadow-lg">
+                  <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-gold/25 bg-warm-black-soft shadow-lg">
                     <Image
                       src="/media/photos/bridal-floral-styling.webp"
                       alt="Bridal floral hairstyling at Hair Chemistry"
@@ -250,13 +251,13 @@ export default async function HomePage() {
               href={`/services?category=${encodeURIComponent(card.category)}`}
               className="group overflow-hidden rounded-2xl border border-beige-border bg-cream-card shadow-xs transition-all hover:-translate-y-0.5 hover:border-gold hover:shadow-md"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-beige">
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-beige">
                 <Image
                   src={card.imageUrl}
                   alt={card.imageAlt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                  className={`${getMediaObjectClass(card.imageUrl)} transition-transform duration-300 group-hover:scale-[1.03]`}
                 />
               </div>
               <div className="p-5">
@@ -299,13 +300,14 @@ export default async function HomePage() {
                 key={service.id}
                 className="flex flex-col overflow-hidden rounded-2xl border border-beige-border bg-cream-card shadow-xs"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-beige">
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-beige">
                   <Image
                     src={service.imageUrl}
                     alt={service.imageAlt}
                     fill
+                    unoptimized={service.imageUrl.startsWith("/uploads/")}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover object-top"
+                    className={getMediaObjectClass(service.imageUrl)}
                   />
                   <span className="absolute left-3 top-3 rounded-full border border-gold/30 bg-warm-black/85 px-2.5 py-0.5 text-[11px] font-semibold text-gold">
                     {service.category}
@@ -516,17 +518,13 @@ export default async function HomePage() {
               href="/gallery"
               className="group overflow-hidden rounded-2xl border border-beige-border bg-cream-card shadow-xs"
             >
-              <div
-                className={`relative w-full overflow-hidden bg-beige ${
-                  item.aspect === "square" ? "aspect-square" : "aspect-[3/4]"
-                }`}
-              >
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-beige">
                 <Image
                   src={item.src}
                   alt={item.alt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                  className={`${getMediaObjectClass(item.src)} transition-transform duration-300 group-hover:scale-[1.03]`}
                 />
               </div>
               <div className="p-4">

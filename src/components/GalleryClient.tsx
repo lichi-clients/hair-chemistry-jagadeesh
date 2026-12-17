@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import type { GalleryItem } from "@/lib/types";
+import { getMediaObjectClass } from "@/lib/image-fit";
 
 interface GalleryClientProps {
   items: GalleryItem[];
@@ -101,11 +102,7 @@ export function GalleryClient({ items }: GalleryClientProps) {
                 className="block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-black"
                 aria-label={`Open ${item.title}`}
               >
-                <div
-                  className={`relative w-full overflow-hidden bg-beige/60 ${
-                    item.aspect === "square" ? "aspect-square" : "aspect-[3/4]"
-                  }`}
-                >
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-beige/60">
                   {item.mediaType === "video" ? (
                     <>
                       <video
@@ -130,7 +127,7 @@ export function GalleryClient({ items }: GalleryClientProps) {
                       fill
                       unoptimized={item.mediaUrl.startsWith("/uploads/")}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                      className={`${getMediaObjectClass(item.mediaUrl)} transition-transform duration-300 group-hover:scale-[1.02]`}
                     />
                   )}
                   <span className="absolute left-3 top-3 rounded-full border border-gold/30 bg-warm-black/85 px-2.5 py-1 text-xs font-semibold text-gold">
